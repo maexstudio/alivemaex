@@ -22,6 +22,9 @@ Statische Landingpage (HTML/CSS/JS) · Vercel deployt `main` automatisch → htt
 `pageview` · `listen_click` (Hero-Button + Release-Cover) · `sound_on` · `signup` · `presave_click` (reserviert).
 Gespeichert wird nur: Event, Pfad, Referrer-Host, mobile/desktop, Zeitpunkt — **keine Cookies, keine IP, kein Fingerprinting** → kein Consent-Banner nötig.
 
-## Releases pflegen
+## Neues Release (Ära)
 
-`assets/app.js` → `RELEASES`-Array (Kommentar „RAUMRISS speist hier ein"). Ein Eintrag pro Release: Titel, Jahr, Stream-Link, Cover, `archived`.
+`era.js` → Titel, Status (`coming` / `out`), Datum, Akzentfarbe aus dem Cover, Cover, Hör-Links, zweiter Knopf, nächste Show.
+Ansage oben, Hör-Fenster, Lichter und Laufband lesen daraus. Den Katalog pflegt das `REL`-Array in `index.html`.
+
+Plan für den weiteren Umbau: `PLAN-OFFICIAL-WEBSITE.md`.

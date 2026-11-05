@@ -2,10 +2,9 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
-    {
-      "source": "/shop",
-      "destination": "/",
-      "permanent": false
-    }
+    { "source": "/shop", "destination": "/", "permanent": false },
+    { "source": "/releases", "destination": "/#index", "permanent": false },
+    { "source": "/boys-never-bleed", "destination": "/", "permanent": false },
+    { "source": "/impressum", "destination": "/kontakt", "permanent": true }
   ]
 }
