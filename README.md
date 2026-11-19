@@ -6,8 +6,9 @@ Statische Landingpage (HTML/CSS/JS) · Vercel deployt `main` automatisch → htt
 
 | Endpoint | Zweck |
 |----------|-------|
-| `POST /api/subscribe` | Signup-Formular („step inside") → Tabelle `alivemaex_signups` |
-| `POST /api/track` | First-Party-Pixel (cookielos, keine IP, keine Drittanbieter) → Tabelle `alivemaex_events` |
+| `POST /api/subscribe` | Signup-Formular („step inside") → Tabelle `alivemaex_signups` · gedrosselt (5 je IP, 3 je Adresse in 10 min) · **kein Double-Opt-in, Einträge unbestätigt** |
+
+`/api/track` (eigener Pixel) wurde am 19.11.2026 entfernt – kein Aufruf mehr auf der Seite. Tabelle `alivemaex_events` bleibt unangetastet.
 
 ### Einmaliges Setup
 
@@ -15,12 +16,7 @@ Statische Landingpage (HTML/CSS/JS) · Vercel deployt `main` automatisch → htt
 2. **Vercel → Project → Settings → Environment Variables** (Production + Preview):
    - `SUPABASE_URL` — z. B. `https://xyz.supabase.co`
    - `SUPABASE_SERVICE_ROLE_KEY` — Service-Role-Key (Settings → API), niemals committen
-3. Redeploy. Ohne Env antwortet `/api/subscribe` ehrlich mit `not_configured` (Formular zeigt einen Hinweis), `/api/track` bleibt stumm.
-
-### Pixel-Events
-
-`pageview` · `listen_click` (Hero-Button + Release-Cover) · `sound_on` · `signup` · `presave_click` (reserviert).
-Gespeichert wird nur: Event, Pfad, Referrer-Host, mobile/desktop, Zeitpunkt — **keine Cookies, keine IP, kein Fingerprinting** → kein Consent-Banner nötig.
+3. Redeploy. Ohne Env antwortet `/api/subscribe` ehrlich mit `not_configured` (Formular zeigt einen Hinweis).
 
 ## Neues Release (Ära)
 
